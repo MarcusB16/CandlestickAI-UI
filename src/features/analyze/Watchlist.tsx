@@ -8,17 +8,18 @@ interface WatchlistProps {
   isCollapsed: boolean
   onSelectTicker: (ticker: string) => void
   onToggleCollapsed: () => void
+  className?: string
 }
 
-export function Watchlist({ entries, selectedTicker, isCollapsed, onSelectTicker, onToggleCollapsed }: WatchlistProps) {
+export function Watchlist({ entries, selectedTicker, isCollapsed, onSelectTicker, onToggleCollapsed, className = '' }: WatchlistProps) {
   if (isCollapsed) {
     return (
-      <Panel className="overflow-hidden">
+      <Panel className={`overflow-hidden ${className}`}>
         <button
           type="button"
           onClick={onToggleCollapsed}
           title="Show watchlist"
-          className="h-full w-full cursor-pointer border-0 bg-transparent py-3.5 tracking-[0.5px] text-muted [writing-mode:vertical-rl] hover:text-text"
+          className="h-full w-full cursor-pointer border-0 bg-transparent py-3.5 tracking-[0.5px] text-muted hover:text-text lg:[writing-mode:vertical-rl]"
         >
           Watchlist »
         </button>
@@ -26,7 +27,7 @@ export function Watchlist({ entries, selectedTicker, isCollapsed, onSelectTicker
     )
   }
   return (
-    <Panel className="flex min-h-0 flex-col overflow-hidden">
+    <Panel className={`flex min-h-0 flex-col overflow-hidden ${className}`}>
       <div className="flex items-center justify-between border-b border-border px-3 py-2.5">
         <b>Watchlist</b>
         <button type="button" onClick={onToggleCollapsed} title="Hide watchlist" className="cursor-pointer border-0 bg-transparent text-muted hover:text-text">

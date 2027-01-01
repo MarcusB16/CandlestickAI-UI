@@ -43,7 +43,7 @@ export function HypothesisCard({ hypothesis, isSelected, onSelect }: HypothesisC
         <dd className="m-0">{hypothesis.horizonBars} bars</dd>
       </dl>
       <div className="mt-2 text-xs text-muted">
-        Past accuracy for this pattern: <b className="text-text">{formatPercentWhole(hypothesis.pastAccuracy)}</b> (n={hypothesis.pastSampleSize})
+        Simulated accuracy for this pattern: <b className="text-text">{formatPercentWhole(hypothesis.pastAccuracy)}</b> (n={hypothesis.pastSampleSize})
       </div>
     </div>
   )

@@ -18,20 +18,13 @@ export function AnalyzePage() {
   const analysis = useMemo(() => getMockAnalysis(ticker, timeframe), [ticker, timeframe])
   const trackRecord = useMemo(() => getMockTrackRecord('live'), [])
   const selectedHypothesis = analysis.hypotheses.find((hypothesis) => hypothesis.id === selectedHypothesisId) ?? analysis.hypotheses[0]
-  const columns = isWatchlistCollapsed ? 'grid-cols-[34px_1fr_390px]' : 'grid-cols-[200px_1fr_390px]'
+  const columns = isWatchlistCollapsed ? 'lg:grid-cols-[34px_1fr_390px]' : 'lg:grid-cols-[200px_1fr_390px]'
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col lg:h-full">
       <TickerBar analysis={analysis} timeframe={timeframe} onSelectTimeframe={setTimeframe} onSelectTicker={setTicker} />
-      <div className={`grid min-h-0 flex-1 gap-3.5 p-3.5 ${columns}`}>
-        <Watchlist
-          entries={mockWatchlist}
-          selectedTicker={ticker}
-          isCollapsed={isWatchlistCollapsed}
-          onSelectTicker={setTicker}
-          onToggleCollapsed={() => setWatchlistCollapsed(!isWatchlistCollapsed)}
-        />
-        <div className="grid min-h-0 grid-rows-[1fr_auto] gap-3.5">
+      <div className={`grid grid-cols-1 gap-3.5 p-3.5 lg:min-h-0 lg:flex-1 ${columns}`}>
+        <div className="grid min-h-0 grid-cols-1 grid-rows-[1fr_auto] gap-3.5 lg:col-start-2 lg:row-start-1">
           <HypothesisChart candles={analysis.candles} hypothesis={selectedHypothesis} />
           <ContextStats context={analysis.context} />
         </div>
@@ -40,6 +33,15 @@ export function AnalyzePage() {
           trackRecord={trackRecord}
           selectedHypothesisId={selectedHypothesis.id}
           onSelectHypothesis={setSelectedHypothesisId}
+          className="lg:col-start-3 lg:row-start-1"
+        />
+        <Watchlist
+          entries={mockWatchlist}
+          selectedTicker={ticker}
+          isCollapsed={isWatchlistCollapsed}
+          onSelectTicker={setTicker}
+          onToggleCollapsed={() => setWatchlistCollapsed(!isWatchlistCollapsed)}
+          className="lg:col-start-1 lg:row-start-1"
         />
       </div>
     </div>

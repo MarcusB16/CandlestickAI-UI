@@ -19,12 +19,13 @@ interface AnalysisSidePanelProps {
   trackRecord: TrackRecord
   selectedHypothesisId: string
   onSelectHypothesis: (hypothesisId: string) => void
+  className?: string
 }
 
-export function AnalysisSidePanel({ analysis, trackRecord, selectedHypothesisId, onSelectHypothesis }: AnalysisSidePanelProps) {
+export function AnalysisSidePanel({ analysis, trackRecord, selectedHypothesisId, onSelectHypothesis, className = '' }: AnalysisSidePanelProps) {
   const [activeTabId, setActiveTabId] = useState<SideTabId>('hypotheses')
   return (
-    <Panel className="flex min-h-0 flex-col overflow-hidden">
+    <Panel className={`flex min-h-0 flex-col overflow-hidden ${className}`}>
       <PageTabs tabs={sideTabs} activeTabId={activeTabId} onSelect={setActiveTabId} />
       <div className="flex-1 overflow-auto p-3.5">
         {activeTabId === 'hypotheses' && (
