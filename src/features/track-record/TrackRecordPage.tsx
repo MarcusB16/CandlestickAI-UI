@@ -9,7 +9,7 @@ import { PatternHitRateTable } from './PatternHitRateTable'
 import { SummaryNumbers } from './SummaryNumbers'
 
 const sourceTabs: { id: ResultSource; label: string }[] = [
-  { id: 'live', label: 'Live' },
+  { id: 'live', label: 'Analyze' },
   { id: 'replay', label: 'Replay' },
 ]
 

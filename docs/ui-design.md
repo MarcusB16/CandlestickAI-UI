@@ -7,7 +7,8 @@ The chosen design is **Mockup E**: a dark trading-workbench layout. The clickabl
 - The chart is the centerpiece; everything else supports reading it.
 - Every control has a text label. No unlabeled icons.
 - Code and AI roles are always visibly distinct: code detects and grades, the model only interprets.
-- Live results and replay results are never visually confusable.
+- Analyze results and replay results are never visually confusable.
+- Mock data is always labeled: while the app runs on mock data, every page shows the demo data banner.
 
 ## Layout
 
@@ -15,7 +16,9 @@ The chosen design is **Mockup E**: a dark trading-workbench layout. The clickabl
 ┌───────────────────────────────────────────────────────────────┐
 │ Logo  Analyze  Track Record  Replay  Settings   Learning mode │  top nav
 ├───────────────────────────────────────────────────────────────┤
-│ AAPL  $price  +1.2%  LIVE  1D 1H 15m     [ticker] [⇪ screenshot]│  ticker bar
+│ [Demo data]  Prices and results are simulated...              │  demo banner
+├───────────────────────────────────────────────────────────────┤
+│ AAPL  $price  +1.2%  Demo data 1D 1H 15m [ticker] [⇪ screenshot]│  ticker bar
 ├──────────┬──────────────────────────────────┬─────────────────┤
 │Watchlist │  Candlestick chart               │ Hypotheses      │
 │          │  (trigger/target/invalidation    │ Reasoning       │
@@ -30,9 +33,13 @@ The chosen design is **Mockup E**: a dark trading-workbench layout. The clickabl
 
 Text links: **Analyze**, **Track Record**, **Replay**, **Settings**. The Learning mode toggle sits at the right end.
 
+### Demo data banner
+
+A slim strip under the top nav on every page: a `Demo data` badge and "Prices and results are simulated. This is not real market data."
+
 ### Ticker bar
 
-Ticker, last price, daily change, a `LIVE` or `REPLAY` badge, timeframe pills (1D, 1H, 15m), ticker search, and a screenshot drop target that fills in the ticker.
+Ticker, last price, daily change, a `Demo data` badge, timeframe pills (1D, 1H, 15m), ticker search, and a screenshot drop target that fills in the ticker.
 
 ### Watchlist (left)
 
@@ -45,7 +52,7 @@ TradingView Lightweight Charts. Detected patterns are marked on the candles. The
 ### Right panel (tabs)
 
 - **Hypotheses**: one card per competing hypothesis. Each shows pattern name, direction badge with confidence, confidence bar, trigger, target, invalidation, horizon, and the pattern's past accuracy with sample size. Clicking a card redraws the chart lines. Footer shows model, prompt version, and latency.
-- **Reasoning** (tucked away by default): numbered steps, each tagged `Code` or `AI` and showing the real data behind it.
+- **Reasoning** (tucked away by default): numbered steps, each tagged `Code` or `AI` and showing the data behind it (simulated for now).
   1. Pattern detected (Code): the matching candles and their values.
   2. Context gathered (Code): the facts the model is allowed to see.
   3. Model interpreted (AI): the model's own explanation of the competing hypotheses.
@@ -54,8 +61,8 @@ TradingView Lightweight Charts. Detected patterns are marked on the candles. The
 
 ## Other pages
 
-- **Track Record**: Live and Replay tabs; summary numbers (graded count, hit rate, calibration error, never-triggered count); the calibration chart (stated confidence vs. actual win rate against a diagonal); a hit-rate table by pattern with low-sample flagging (n < 100).
-- **Replay**: table of replay runs (model, prompt version, bars, hit rate, calibration error, status including in-progress runs). Scored separately from live.
+- **Track Record**: Analyze and Replay tabs; summary numbers (graded count, hit rate, calibration error, never-triggered count); the calibration chart (stated confidence vs. actual win rate against a diagonal); a hit-rate table by pattern with low-sample flagging (n < 100).
+- **Replay**: table of replay runs (model, prompt version, bars, hit rate, calibration error, status including in-progress runs). Scored separately from Analyze results.
 - **Settings**: model, thinking mode, learning mode, and grader parameters (trigger window, target in ATR multiples, horizon in bars).
 
 ## Learning mode
@@ -72,7 +79,7 @@ A setting, not a separate layout. When on, jargon (trigger, invalidation, ATR, p
 | `--border` | `#263040` | borders |
 | `--text` | `#e6edf3` | primary text |
 | `--muted` | `#8b98a9` | secondary text |
-| `--accent` | `#4c8dff` | selection, links, trigger line |
+| `--accent` | `#4c8dff` | selection, links, trigger line, demo data badge |
 | `--up` | `#26a69a` | bullish, target |
 | `--down` | `#ef5350` | bearish, invalidation |
 | `--warn` | `#e0a93b` | replay badge, pattern marker, flame |
@@ -87,5 +94,5 @@ Green and red are reserved for market direction. System font stack. Dark theme o
 
 - React + TypeScript + Vite, in the separate frontend repo; move this document there when it exists.
 - Planned: Tailwind and shadcn/ui for cards, tabs, and tooltips (not yet confirmed).
-- The mockup draws its chart on a canvas with fake data; the real app uses Lightweight Charts and the API's hypotheses.
+- The mockup draws its chart on a canvas with fake data; this app uses Lightweight Charts, with mock candles and hypotheses until the API is connected.
 - Ticker clicks in the watchlist load that ticker's chart and analysis.

@@ -1,8 +1,8 @@
 import { useState, type DragEvent, type FormEvent } from 'react'
 import type { Analysis, Timeframe } from '../../data-contracts/models'
 import { formatPrice, formatSignedPercent } from '../../shared/formatting/formatters'
+import { DemoDataBadge } from '../../shared/ui/DemoDataBadge'
 import { Pill } from '../../shared/ui/Pill'
-import { SourceBadge } from '../../shared/ui/SourceBadge'
 
 const timeframes: Timeframe[] = ['1D', '1H', '15m']
 
@@ -38,7 +38,7 @@ export function TickerBar({ analysis, timeframe, onSelectTimeframe, onSelectTick
       <h1 className="m-0 text-xl font-semibold">{analysis.ticker}</h1>
       <span>{formatPrice(analysis.lastPrice)}</span>
       <span className={changeTone}>{formatSignedPercent(analysis.dailyChangePercent)}</span>
-      <SourceBadge source="live" />
+      <DemoDataBadge />
       {timeframes.map((option) => (
         <Pill key={option} label={option} isOn={option === timeframe} onClick={() => onSelectTimeframe(option)} />
       ))}

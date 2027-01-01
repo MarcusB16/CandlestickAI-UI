@@ -9,7 +9,7 @@ export function ReplayPage() {
         <h1 className="m-0 text-xl font-semibold">Replay</h1>
         <SourceBadge source="replay" />
       </div>
-      <p className="m-0 text-muted">Replay runs re-analyze historical bars with a chosen model and prompt. They are scored separately from live results.</p>
+      <p className="m-0 text-muted">Replay runs re-analyze historical bars with a chosen model and prompt. They are scored separately from Analyze results.</p>
       <ReplayRunsTable runs={mockReplayRuns} />
     </div>
   )
