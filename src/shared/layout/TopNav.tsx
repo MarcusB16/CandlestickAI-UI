@@ -13,7 +13,7 @@ const navItems = [
 export function TopNav() {
   const { isLearningMode, setLearningMode } = useLearningMode()
   return (
-    <nav className="flex items-center gap-7 border-b border-border bg-panel px-[18px]">
+    <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border bg-panel px-[18px] py-2 md:gap-7 md:py-0">
       <Logo />
       {navItems.map((item) => (
         <NavLink
@@ -21,7 +21,7 @@ export function TopNav() {
           to={item.path}
           end
           className={({ isActive }) =>
-            `border-b-2 py-3 no-underline ${isActive ? 'border-accent text-text' : 'border-transparent text-muted hover:text-text'}`
+            `whitespace-nowrap border-b-2 py-3 no-underline ${isActive ? 'border-accent text-text' : 'border-transparent text-muted hover:text-text'}`
           }
         >
           {item.label}

@@ -5,7 +5,7 @@ export const glossary = {
   horizon: 'How many bars the idea has to play out before the grader scores it.',
   atr: 'Average True Range: how far the price typically moves in one bar. A yardstick for how big a move is.',
   supportResistance: 'Support is a price where buyers have stepped in before; resistance is where sellers have. Price often stalls near them.',
-  calibrationError: 'How far stated confidence is from reality. 0 means "62% confident" really wins 62% of the time.',
+  calibrationError: 'How far stated confidence is from the simulated win rate. 0 means "62% confident" ideas win 62% of the time in the simulation.',
   hitRate: 'The share of graded ideas that reached their target before being invalidated.',
   engulfing: 'A candle whose body fully covers the previous one, often read as a shift in who is in control.',
   rejection: 'Price pushes into a level and gets pushed back, suggesting sellers defend it.',

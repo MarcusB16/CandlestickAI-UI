@@ -1,4 +1,5 @@
 import { JargonTerm } from '../../shared/learning/JargonTerm'
+import { DemoDataBadge } from '../../shared/ui/DemoDataBadge'
 
 const legendItems = [
   { label: 'Trigger', term: 'trigger', color: 'text-accent' },
@@ -8,7 +9,8 @@ const legendItems = [
 
 export function HypothesisLegend() {
   return (
-    <div className="flex gap-4 text-xs text-muted">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+      <DemoDataBadge />
       {legendItems.map((item) => (
         <span key={item.label}>
           <b className={`mr-1.5 inline-block w-[18px] border-t-2 border-dashed align-middle ${item.color}`} />

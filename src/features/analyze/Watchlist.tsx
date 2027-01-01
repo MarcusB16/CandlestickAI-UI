@@ -18,7 +18,7 @@ export function Watchlist({ entries, selectedTicker, isCollapsed, onSelectTicker
           type="button"
           onClick={onToggleCollapsed}
           title="Show watchlist"
-          className="h-full w-full cursor-pointer border-0 bg-transparent py-3.5 tracking-[0.5px] text-muted [writing-mode:vertical-rl] hover:text-text"
+          className="h-full w-full cursor-pointer border-0 bg-transparent py-3.5 tracking-[0.5px] text-muted hover:text-text lg:[writing-mode:vertical-rl]"
         >
           Watchlist »
         </button>

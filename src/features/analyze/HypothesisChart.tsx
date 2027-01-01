@@ -71,8 +71,8 @@ export function HypothesisChart({ candles, hypothesis }: HypothesisChartProps) {
   }, [candles, hypothesis])
 
   return (
-    <Panel className="relative min-h-[260px] overflow-hidden">
-      <div className="absolute left-3.5 top-2.5 z-[2]">
+    <Panel className="relative h-[320px] min-h-[260px] overflow-hidden lg:h-auto">
+      <div className="absolute left-3.5 top-2.5 z-[2] max-w-[calc(100%-5rem)]">
         <HypothesisLegend />
       </div>
       <div ref={containerRef} className="h-full w-full" />

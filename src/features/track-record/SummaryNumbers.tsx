@@ -5,7 +5,7 @@ import { StatCard } from '../../shared/ui/StatCard'
 
 export function SummaryNumbers({ summary }: { summary: TrackRecordSummary }) {
   return (
-    <div className="grid grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <StatCard label="Graded" value={summary.gradedCount} />
       <StatCard label={<JargonTerm term="hitRate">Hit rate</JargonTerm>} value={formatPercentWhole(summary.hitRate)} />
       <StatCard label={<JargonTerm term="calibrationError">Calibration error</JargonTerm>} value={formatCalibrationError(summary.calibrationError)} />

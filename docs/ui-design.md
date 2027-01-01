@@ -7,7 +7,7 @@ The chosen design is **Mockup E**: a dark trading-workbench layout. The clickabl
 - The chart is the centerpiece; everything else supports reading it.
 - Every control has a text label. No unlabeled icons.
 - Code and AI roles are always visibly distinct: code detects and grades, the model only interprets.
-- Analyze results and replay results are never visually confusable.
+- Demo predictions and replay results are never visually confusable.
 - Mock data is always labeled: while the app runs on mock data, every page shows the demo data banner.
 
 ## Layout
@@ -47,11 +47,11 @@ Tickers of interest with company name and daily change; the selected row has an 
 
 ### Chart (center)
 
-TradingView Lightweight Charts. Detected patterns are marked on the candles. The selected hypothesis draws three dashed horizontal lines with price labels: **Trigger** (blue), **Target** (green), **Invalidation** (red). Below the chart, a row of context stats: trend, support/resistance, ATR and volume, earnings proximity.
+TradingView Lightweight Charts. Detected patterns are marked on the candles. The selected hypothesis draws three dashed horizontal lines with price labels: **Trigger** (blue), **Target** (green), **Invalidation** (red). The chart legend includes a `Demo data` badge so cropped screenshots stay labeled. Below the chart, a row of context stats: trend, support/resistance, ATR and volume, earnings proximity.
 
 ### Right panel (tabs)
 
-- **Hypotheses**: one card per competing hypothesis. Each shows pattern name, direction badge with confidence, confidence bar, trigger, target, invalidation, horizon, and the pattern's past accuracy with sample size. Clicking a card redraws the chart lines. Footer shows model, prompt version, and latency.
+- **Hypotheses**: one card per competing hypothesis. Each shows pattern name, direction badge with confidence, confidence bar, trigger, target, invalidation, horizon, and the pattern's simulated accuracy with sample size. Clicking a card redraws the chart lines. Footer shows model, prompt version, and latency.
 - **Reasoning** (tucked away by default): numbered steps, each tagged `Code` or `AI` and showing the data behind it (simulated for now).
   1. Pattern detected (Code): the matching candles and their values.
   2. Context gathered (Code): the facts the model is allowed to see.
@@ -61,8 +61,8 @@ TradingView Lightweight Charts. Detected patterns are marked on the candles. The
 
 ## Other pages
 
-- **Track Record**: Analyze and Replay tabs; summary numbers (graded count, hit rate, calibration error, never-triggered count); the calibration chart (stated confidence vs. actual win rate against a diagonal); a hit-rate table by pattern with low-sample flagging (n < 100).
-- **Replay**: table of replay runs (model, prompt version, bars, hit rate, calibration error, status including in-progress runs). Scored separately from Analyze results.
+- **Track Record**: Demo predictions and Replay tabs; summary numbers (graded count, hit rate, calibration error, never-triggered count); the calibration chart (stated confidence vs. simulated win rate against a diagonal); a hit-rate table by pattern with low-sample flagging (n < 100).
+- **Replay**: table of replay runs (model, prompt version, bars, hit rate, calibration error, status including in-progress runs). Scored separately from demo predictions.
 - **Settings**: model, thinking mode, learning mode, and grader parameters (trigger window, target in ATR multiples, horizon in bars).
 
 ## Learning mode
@@ -79,7 +79,7 @@ A setting, not a separate layout. When on, jargon (trigger, invalidation, ATR, p
 | `--border` | `#263040` | borders |
 | `--text` | `#e6edf3` | primary text |
 | `--muted` | `#8b98a9` | secondary text |
-| `--accent` | `#4c8dff` | selection, links, trigger line, demo data badge |
+| `--accent` | `#4c8dff` | selection, links, trigger line, demo data badge border (its text is `#9ec5ff`) |
 | `--up` | `#26a69a` | bullish, target |
 | `--down` | `#ef5350` | bearish, invalidation |
 | `--warn` | `#e0a93b` | replay badge, pattern marker, flame |
